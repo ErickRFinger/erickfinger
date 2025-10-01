@@ -51,6 +51,8 @@ li {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    position: relative;
+    z-index: 2;
 }
 
 /* Seções */
@@ -58,6 +60,7 @@ section {
     padding: 100px 0;
     border-bottom: 1px solid #252525;
     overflow: hidden;
+    position: relative;
 }
 
 .section-dark {
@@ -74,6 +77,16 @@ section {
     min-height: 100vh;
     display: flex;
     align-items: center;
+    background: transparent; /* Fundo transparente para ver as partículas */
+}
+
+#tsparticles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
 }
 
 .hero-content {
@@ -82,6 +95,8 @@ section {
     justify-content: space-around;
     gap: 50px;
     width: 100%;
+    position: relative;
+    z-index: 2;
 }
 
 #apresentacao .photo img {
@@ -89,13 +104,13 @@ section {
     height: 280px;
     border-radius: 50%;
     border: 7px solid #BB86FC;
-    box-shadow: 0 0 35px rgba(187, 134, 252, 0.6);
+    box-shadow: 0 0 50px rgba(187, 134, 252, 0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 #apresentacao .photo img:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 50px rgba(187, 134, 252, 0.8);
+    box-shadow: 0 0 70px rgba(187, 134, 252, 0.5);
 }
 
 #apresentacao .text {
@@ -104,14 +119,22 @@ section {
 }
 
 #apresentacao .text h1 {
-    font-size: 5.5rem;
+    font-size: 4.5rem; /* Ajustado */
     font-weight: 700;
-    margin: 0 0 10px 0;
+    margin: 0;
     color: #FFFFFF;
 }
 
+#apresentacao .text h2 {
+    font-size: 2rem; /* Ajustado */
+    font-weight: 400;
+    margin: 10px 0 20px 0;
+    color: #BB86FC;
+    text-align: left;
+}
+
 #apresentacao .subtitle {
-    font-size: 1.8rem;
+    font-size: 1.5rem; /* Ajustado */
     font-weight: 400;
     color: #E0E0E0;
     min-height: 2.2rem; /* Para evitar pulos de layout */
@@ -146,6 +169,26 @@ section {
 .hero-links a:hover {
     background-color: #BB86FC;
     color: #121212;
+}
+
+/* Animação de Entrada */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+#apresentacao .photo.fade-in-up { animation-delay: 0.2s; }
+#apresentacao .text h1.fade-in-up { animation-delay: 0.4s; }
+#apresentacao .text h2.fade-in-up { animation-delay: 0.6s; }
+#apresentacao .subtitle.fade-in-up { animation-delay: 0.8s; }
+#apresentacao .hero-links.fade-in-up { animation-delay: 1s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 
@@ -297,6 +340,16 @@ section {
 
 .contact-btn.instagram {
     background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+}
+
+.contact-btn.linkedin {
+    background-color: #0A66C2;
+    color: #fff;
+}
+
+.contact-btn.github {
+    background-color: #181717;
     color: #fff;
 }
 
